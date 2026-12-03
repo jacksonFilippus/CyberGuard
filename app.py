@@ -548,7 +548,7 @@ def url_scan():
                     result["threat_report"] = lookup_url(
                         result["url"]
                     )
-
+                    
                     # 3. Check Google Safe Browsing.
                     result["safe_browsing"] = lookup_safe_browsing(
                         result["url"]
@@ -653,6 +653,23 @@ def url_scan():
         error=error,
         submitted_url=submitted_url,
     )
+
+from urllib.parse import urlparse
+
+def is_reserved_test_domain(url):
+    try:
+        hostname = (urlparse(url).hostname or "").lower()
+
+        return (
+            hostname == "example"
+            or hostname.endswith(".example")
+            or hostname == "test"
+            or hostname.endswith(".test")
+            or hostname == "invalid"
+            or hostname.endswith(".invalid")
+        )
+    except ValueError:
+        return False
 
 
 @app.route("/file", methods=["GET", "POST"])

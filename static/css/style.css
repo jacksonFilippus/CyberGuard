@@ -1453,7 +1453,6 @@ select:focus {
 .cg-primary-button {
     color: rgba(14, 22, 40, 0.8);
     background: linear-gradient(110deg, #55e6ff, #387199);
-    border: 10px solid #55e6ff;
     box-shadow: 0 0 25px rgba(85, 230, 255, 0.17);
 }
 
@@ -2968,71 +2967,6 @@ select {
     --ink-3: #38B6C4;
 }
 
-.fx-signal {
-    position: relative;
-    display: inline-block;
-    max-width: 100%;
-    font-family: "JetBrains Mono", monospace;
-    font-size: clamp(14px, 2vw, 24px);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    overflow-wrap: anywhere;
-    color: var(--ink);
-    animation: fx-signal 5s steps(1) infinite;
-}
-
-.fx-signal::before,
-.fx-signal::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow-wrap: anywhere;
-}
-
-.fx-signal::before {
-    color: var(--ink-2);
-    clip-path: inset(0 0 58% 0);
-    animation: fx-signal-a 2s steps(1) infinite;
-}
-
-.fx-signal::after {
-    color: var(--ink-3);
-    clip-path: inset(45% 0 15% 0);
-    animation: fx-signal-b 2s steps(1) infinite;
-}
-
-@keyframes fx-signal {
-    0%, 90%, 100% {
-        transform: translateX(0);
-    }
-    91% {
-        transform: translateX(-2px);
-        text-shadow: 2px 0 var(--ink-2), -2px 0 var(--ink-3);
-    }
-    93% {
-        transform: translateX(2px);
-    }
-    95% {
-        transform: translateX(0);
-    }
-}
-
-@keyframes fx-signal-a {
-    0%, 20%, 50%, 100% {
-        transform: translate(0);
-    }
-    22% {
-        transform: translate(5px, -1px);
-    }
-    24% {
-        transform: translate(-3px, 1px);
-    }
-    52% {
-        transform: translate(-5px, 0);
-    }
-}
 
 @keyframes fx-signal-b {
     0%, 35%, 70%, 100% {
@@ -3291,5 +3225,27 @@ select {
     .menu-toggle {
         margin: 0;
         flex-shrink: 0;
+    }
+}
+.brand-text {
+    background: linear-gradient(
+        100deg,
+        #fff 40%,
+        #3BD9FF 50%,
+        #fff 60%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 250%;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    from {
+        background-position: 100% center;
+    }
+    to {
+        background-position: -100% center;
     }
 }

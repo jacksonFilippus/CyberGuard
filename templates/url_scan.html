@@ -96,10 +96,11 @@
 
         <hr>
 
-        <h3 style="color: #ececec;">2. VirusTotal reputation</h3>
 
-        
+<h3 style="color: #ececec;">2. VirusTotal reputation</h3>
+
 {% if result.threat_report %}
+
     <p>
         <strong>Status:</strong>
         {{ result.threat_report.status | replace("_", " ") | title }}
@@ -107,9 +108,17 @@
 
     <p>{{ result.threat_report.message }}</p>
 
-    {% if result.threat_report.status in [
-        "flagged", "suspicious", "no_known_detection"
-    ] %}
+    {% if result.threat_report.status == "pending" %}
+
+        <p>
+            <strong>Analysis in progress:</strong>
+            VirusTotal has received the URL, but scanning is not
+            yet complete. Do not treat this result as safe.
+        </p>
+
+    {% elif result.threat_report.status == "flagged"
+        or result.threat_report.status == "suspicious"
+        or result.threat_report.status == "no_known_detection" %}
 
         <ul>
             <li>Malicious detections: {{ result.threat_report.malicious }}</li>
@@ -119,36 +128,47 @@
             <li>Total reported results: {{ result.threat_report.total }}</li>
         </ul>
 
-    {% endif %}
+        {% if result.threat_report.severity %}
+            <p>
+                <strong>Detection assessment:</strong>
+                {{ result.threat_report.severity | replace("_", " ") | title }}
+            </p>
+        {% endif %}
 
-    {% if result.threat_report.severity %}
-        <p>
-            <strong>Detection assessment:</strong>
-            {{ result.threat_report.severity | replace("_", " ") | title }}
-        </p>
-    {% endif %}
+        {% if result.threat_report.analysis_date %}
+            <p>
+                <strong>Analysis date:</strong>
+                {{ result.threat_report.analysis_date }}
+            </p>
+        {% endif %}
 
-    {% if result.threat_report.analysis_date %}
-        <p>
-            <strong>Analysis date:</strong>
-            {{ result.threat_report.analysis_date }}
-        </p>
-    {% endif %}
+        {% if result.threat_report.engine_detections %}
+            <h4>Security engines reporting warnings</h4>
 
-    {% if result.threat_report.engine_detections %}
-        <h4>Security engines reporting warnings</h4>
+            <ul>
+                {% for detection in result.threat_report.engine_detections %}
+                    <li>
+                        <strong>{{ detection.engine }}</strong>:
+                        {{ detection.category | title }}
+                        — {{ detection.result }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No individual engine warning details were returned.</p>
+        {% endif %}
 
-        <ul>
-            {% for detection in result.threat_report.engine_detections %}
-                <li>
-                    <strong>{{ detection.engine }}</strong>:
-                    {{ detection.category | title }}
-                    — {{ detection.result }}
-                </li>
-            {% endfor %}
-        </ul>
+    {% elif result.threat_report.status == "not_found" %}
+
+        <p>No existing VirusTotal report was found.</p>
+
     {% else %}
-        <p>No individual engine warning details were returned.</p>
+
+        <p>
+            VirusTotal could not complete the analysis.
+            This does not mean the URL is safe.
+        </p>
+
     {% endif %}
 
     {% if result.threat_report.report_url %}
@@ -162,7 +182,12 @@
     {% endif %}
 
 {% else %}
-    <p>VirusTotal results are unavailable.</p>
+
+    <p>VirusTotal results are unavailable .</p>
+
+{% endif %}
+
+
 {% endif %}
 
 </section>
